@@ -185,6 +185,22 @@ h2{font-size:clamp(40px,6vw,76px)}
 @media(max-width:900px){.split,.feature{grid-template-columns:minmax(0,1fr)}.feature-art{min-height:0;aspect-ratio:16/10}.values{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.hero .eyebrow::before,.hero .eyebrow::after{display:none}}
 @media(max-width:620px){.facts{grid-template-columns:minmax(0,1fr)}.contact-grid{grid-template-columns:minmax(0,1fr)}.nav-links a{padding:0 8px;letter-spacing:.06em}.site-head nav{justify-content:center}.actions .btn{flex:1 1 220px}}
+
+/* demo form */
+.demo{margin-top:24px}
+.demo>summary{list-style:none;cursor:pointer;width:100%}
+.demo>summary::-webkit-details-marker{display:none}
+.demo[open]>summary{margin-bottom:20px}
+.demo-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;padding:clamp(20px,3vw,28px);background:var(--bg2);border:1px solid var(--line);border-radius:6px}
+.demo-form label{display:flex;flex-direction:column;gap:6px;font:600 12px/1.2 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.demo-form input,.demo-form select,.demo-form textarea{font:400 16px/1.4 var(--body);letter-spacing:0;text-transform:none;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:3px;padding:12px 14px;min-height:48px}
+.demo-form input:focus,.demo-form select:focus,.demo-form textarea:focus{outline:2px solid var(--ember);outline-offset:1px;border-color:var(--ember)}
+.demo-form .full{grid-column:1/-1}
+.demo-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-note{margin:0;color:var(--muted);font-size:14px}
+.demo-thanks{display:none;margin-top:20px;padding:16px 20px;border:1px solid var(--ember);border-radius:6px;color:var(--ink)}
+.demo-thanks:target{display:block}
+@media(max-width:620px){.demo-form{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -244,16 +260,36 @@ h2{font-size:clamp(40px,6vw,76px)}
   <div class="container split">
     <div>
       <p class="eyebrow">02 · For business</p>
-      <h2 id="business-title">End-to-end systems for local business.</h2>
+      <h2 id="business-title">Complete digital systems for local businesses.</h2>
     </div>
     <div>
-      <p class="big">We build the whole digital side of a shop or restaurant, from the website your customers see to the iPad on your counter, and we set it up in person.</p>
-      <p class="muted">One local team handles every piece, so nothing falls between vendors. Your brand stays front and center: everything your customers see carries your name, not ours.</p>
+      <p class="big">Your business deserves technology that works together.</p>
+      <p class="muted">From the website your customers visit to the iPad at your counter, we design, build, and install it all, in person. Whether you run a restaurant, salon, shop, or garage, we handle the tech so you can focus on your business.</p>
+      <p class="muted">One local team. One point of contact. No juggling vendors. Your brand stays front and center: everything your customers see carries your name, not ours.</p>
       <dl class="facts">
-        <div><dt>Step 1</dt><dd>Free demo with your menu</dd></div>
-        <div><dt>Step 2</dt><dd>Built and installed in person</dd></div>
-        <div><dt>Step 3</dt><dd>Supported every month</dd></div>
+        <div><dt>Step 1</dt><dd>Free, personalized demo</dd></div>
+        <div><dt>Step 2</dt><dd>Custom built &amp; installed in person</dd></div>
+        <div><dt>Step 3</dt><dd>Ongoing monthly support</dd></div>
       </dl>
+      <details class="demo" id="demo">
+        <summary class="btn btn-primary">Book your free demo <span class="arrow" aria-hidden="true">&rarr;</span></summary>
+        <form class="demo-form" action="https://formsubmit.co/support@stonepactstudios.com" method="POST">
+          <input type="hidden" name="_subject" value="New free demo request - stonepactstudios.com">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://stonepactstudios.com/#demo-thanks">
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+          <label>Business name<input type="text" name="business" autocomplete="organization" required></label>
+          <label>Type of business<select name="business_type"><option>Restaurant</option><option>Salon or barber</option><option>Retail shop</option><option>Auto or tire shop</option><option>Other</option></select></label>
+          <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>Best time to reach you<input type="text" name="best_time" placeholder="e.g. weekday mornings"></label>
+          <label class="full">Anything we should know? (optional)<textarea name="message" rows="3"></textarea></label>
+          <button class="btn btn-primary full" type="submit">Send demo request <span class="arrow" aria-hidden="true">&rarr;</span></button>
+          <p class="form-note full">Goes straight to support@stonepactstudios.com. Our team will get back to you within one business day.</p>
+        </form>
+      </details>
+      <p class="demo-thanks" id="demo-thanks">Thanks! Your demo request was sent. Our team will get back to you within one business day.</p>
     </div>
   </div>
   <ol class="values container">
@@ -264,7 +300,6 @@ h2{font-size:clamp(40px,6vw,76px)}
     <li><span class="num" aria-hidden="true">05</span><h3>Custom QR codes</h3><p>Branded codes for counter signs, cups and receipts that open ordering and rewards, with scans tracked by location.</p></li>
     <li><span class="num" aria-hidden="true">06</span><h3>Delivery and in-store setup</h3><p>DoorDash and Uber Eats set up for every store, plus iPads, order printers and staff training installed in person.</p></li>
   </ol>
-  <div class="container" style="margin-top:clamp(40px,6vw,64px)"><a class="btn btn-primary" href="#contact">Get a free demo <span class="arrow" aria-hidden="true">→</span></a></div>
 </section>
 
 <section class="section games" id="games" aria-labelledby="games-title">
