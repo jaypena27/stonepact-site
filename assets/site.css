@@ -254,3 +254,4 @@ h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.025em}
  .contact-card .email{font-size:clamp(15px,5.2vw,22px);overflow-wrap:break-word}
 }
 @media(max-width:350px){.brand{font-size:16px;gap:8px}.nav-links .pill{font-size:14px;padding:0 12px}}
+@media(max-width:360px){.demo-card{padding:20px 12px}.opts{gap:8px}.pick span{min-height:44px;padding:6px 11px;gap:6px;font-size:14px}}
