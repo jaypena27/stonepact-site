@@ -179,10 +179,7 @@
         <div class="fields">
           <label>Name<input type="text" name="name" autocomplete="name" required></label>
           <label>Business name<input type="text" name="business" autocomplete="organization" required></label>
-          <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
-          <label>Email<input type="email" name="email" autocomplete="email" required></label>
-          <label class="full"><span>Best time to reach you <span class="opt">(optional)</span></span><input type="text" name="best_time" placeholder="e.g. weekday mornings"></label>
-          <label class="full"><span>Anything else? <span class="opt">(optional)</span></span><textarea name="message" rows="3"></textarea></label>
+          <label class="full"><span>Phone or email</span><input type="text" name="contact" autocomplete="off" required pattern="[^@\s]+@[^@\s]+\.[^@\s.]{2,}|\+?([ .\(\)\-]*[0-9]){7,}[ .\(\)\-]*" title="Enter a phone number (at least 7 digits) or an email address like name@example.com"></label>
         </div>
       </fieldset>
       <div class="dc-submit">
