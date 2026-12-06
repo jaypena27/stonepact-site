@@ -39,7 +39,7 @@ h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.025em}
 .muted{color:var(--mu)}
 
 /* buttons: pills with a darker bottom edge */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border:2px solid transparent;border-radius:999px;font:600 17px/1 var(--body);text-decoration:none;cursor:pointer;position:relative;transition:transform .12s,box-shadow .12s,background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border:2px solid transparent;border-radius:999px;font:600 17px/1.2 var(--body);padding-block:8px;text-decoration:none;cursor:pointer;position:relative;transition:transform .12s,box-shadow .12s,background .2s}
 .btn-primary{background:var(--deep);color:#fff;box-shadow:0 5px 0 var(--edge)}
 .btn-primary:hover{background:var(--deep2)}
 .btn-primary:active{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
@@ -154,17 +154,19 @@ h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.025em}
 .foot .copy{margin:28px 0 0;color:var(--mist);font-size:15px}
 
 @media(max-width:900px){.split{grid-template-columns:1fr}.values{grid-template-columns:1fr}}
-@media(max-width:700px){
- body{font-size:17px}
+@media(max-width:1100px){
  .hero{min-height:0}
  .hero-inner{padding-bottom:130px}
+ .chips i{left:var(--mx);top:var(--my);width:calc(var(--w) * .62);height:calc(var(--h) * .62)}
+ .chips i.nm{display:none}
+}
+@media(max-width:700px){
+ body{font-size:17px}
  .nav-links li:not(:last-child){display:none}
  .nav-links .pill{margin-left:0}
  .facts{grid-template-columns:1fr;gap:26px}
  .demo-form{grid-template-columns:1fr}
  .actions .btn{flex:1 1 100%}
- .chips i{left:var(--mx);top:var(--my);width:calc(var(--w) * .62);height:calc(var(--h) * .62)}
- .chips i.nm{display:none}
 }
 
 /* required cue (CSS only: the form markup is untouched) */
@@ -223,3 +225,10 @@ h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.025em}
 @media(max-width:900px){.game-card{grid-template-columns:1fr}.game-card .art{min-height:240px}}
 @media(max-width:700px){.doc p,.doc li,.doc address{font-size:17px}.meta dt{flex-basis:100%}}
 @media(max-width:400px){.brand{font-size:18px;gap:10px}.logo-mark{width:34px;height:34px;padding:6px}.nav-links .pill{padding:0 18px}}
+
+.doc,.doc a{overflow-wrap:anywhere}
+@media(max-width:400px){
+ .btn{padding-inline:22px;text-align:center}
+ .nav-links .pill{white-space:nowrap;padding:0 14px}
+ .contact-card .email{font-size:clamp(15px,5.2vw,22px);overflow-wrap:normal}
+}
