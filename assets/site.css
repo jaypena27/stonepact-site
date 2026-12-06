@@ -251,6 +251,6 @@ h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.025em}
 @media(max-width:400px){
  .btn{padding-inline:22px;text-align:center}
  .nav-links .pill{white-space:nowrap;padding:0 14px}
- .contact-card .email{font-size:clamp(15px,5.2vw,22px);overflow-wrap:normal}
+ .contact-card .email{font-size:clamp(15px,5.2vw,22px);overflow-wrap:anywhere}
 }
 @media(max-width:350px){.brand{font-size:16px;gap:8px}.nav-links .pill{font-size:14px;padding:0 12px}}
