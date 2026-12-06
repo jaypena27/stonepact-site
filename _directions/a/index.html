@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Stonepact Studios · Digital systems for local businesses</title>
+<meta name="description" content="Stonepact Studios is a Maryland technology studio that designs, builds and installs complete digital systems for local businesses: websites, online ordering, apps and rewards, admin dashboards, QR codes and in-store setup.">
+<style>
+/* DIRECTION A "Hearth": warm stone paper, big soft panels with one sharp corner.
+   Fonts (self-hosted, SIL OFL 1.1): Fraunces (display, SOFT axis), DM Sans (body). */
+@font-face{font-family:"Fraunces";src:url(../fonts/fraunces.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(../fonts/dmsans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--stone:#ece7de;--stone2:#e0d9cb;--char:#121416;--char2:#1d2024;--ember:#d9541e;--deep:#b8461a;--deep-hover:#a03d16;
+--ink:#121416;--soft:#4a463f;--mist:#c9c3b8;
+--disp:"Fraunces",Georgia,"Times New Roman",serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--gap:clamp(10px,1.4vw,20px);--pad:clamp(22px,5vw,72px);--cut:clamp(28px,4vw,56px);--ease:cubic-bezier(.2,.7,.2,1)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{background:var(--stone);scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--stone);color:var(--ink);font:400 17px/1.6 var(--body);overflow-x:clip}
+svg{display:block;max-width:100%}
+p{margin:0 0 1em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px;border-radius:6px}
+.on-dark :focus-visible,.nav :focus-visible,.foot :focus-visible{outline-color:#f0a07a}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-100px;z-index:60;padding:12px 18px;background:var(--deep);color:#fff;border-radius:12px}
+.skip:focus{top:12px}
+h1,h2,h3{font-family:var(--disp);font-variation-settings:"SOFT" 100,"opsz" 96;font-weight:600;line-height:1.02;letter-spacing:-.02em;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(40px,6.4vw,92px)}
+h3{font-size:clamp(24px,2.3vw,32px);line-height:1.1;font-variation-settings:"SOFT" 100,"opsz" 36}
+.lab{font:600 15px/1.3 var(--body);margin:0 0 18px;display:inline-flex;align-items:center;gap:10px}
+.lab::before{content:"";width:14px;height:14px;background:var(--ember);border-radius:50% 50% 50% 0}
+
+/* floating nav (charcoal so the logo reads) */
+.nav{position:sticky;top:12px;z-index:30;margin:12px var(--gap) 0;background:rgba(18,20,22,.94);color:var(--stone);border-radius:22px 22px 22px 6px;padding:6px 10px 6px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:12px;min-height:48px;text-decoration:none;font:600 19px/1 var(--disp);font-variation-settings:"SOFT" 100;letter-spacing:.01em}
+.brand .m svg{width:100%;height:100%}
+.brand .m{width:28px;height:28px;flex:none;transition:transform .5s var(--ease)}
+.brand:hover .m{transform:rotate(-6deg)}
+.links{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:14px;text-decoration:none;font-weight:500;font-size:15px;color:#d8d2c7;transition:background .2s,color .2s}
+.links a:hover{background:rgba(236,231,222,.12);color:#fff}
+
+/* buttons: soft rounded rectangles with one square corner */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border:2px solid transparent;border-radius:18px 18px 18px 5px;font:600 16px/1 var(--body);text-decoration:none;cursor:pointer;transition:background .25s,transform .35s var(--ease),border-radius .35s var(--ease)}
+.btn:hover{border-radius:18px;transform:translateY(-2px)}
+.btn-primary{background:var(--deep);color:#fff}
+.btn-primary:hover{background:var(--deep-hover)}
+.btn-ghost{border-color:rgba(236,231,222,.55);color:var(--stone)}
+.btn-ghost:hover{background:rgba(236,231,222,.12)}
+.btn .arrow{transition:transform .25s}
+.btn:hover .arrow{transform:translateX(4px)}
+
+/* panels */
+main{display:grid;gap:var(--gap);padding:var(--gap)}
+.panel{position:relative;border-radius:var(--cut) var(--cut) var(--cut) 10px;padding:clamp(48px,8vw,120px) var(--pad);overflow:hidden}
+.panel>.in{max-width:1180px;margin:0 auto}
+.p-dark{background:var(--char);color:var(--stone)}
+.p-sand{background:var(--stone2)}
+.p-ember{background:var(--deep);color:#fff}
+.p-ember .lab::before{background:var(--stone)}
+.p-dark .lab::before{background:var(--ember)}
+@supports (animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ .panel:not(.hero){animation:settle linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+}}
+@keyframes settle{from{transform:scale(.965);border-radius:calc(var(--cut)*1.6) calc(var(--cut)*1.6) calc(var(--cut)*1.6) 10px}to{transform:none}}
+
+/* hero */
+.hero{min-height:min(88svh,860px);display:grid;align-items:center;padding-block:clamp(56px,9vw,120px)}
+.hero .in{position:relative;z-index:2;width:100%}
+.hero .lab{color:#d8d2c7}
+.hero h1{margin:0 0 30px;width:min(680px,92%)}
+.lockup{width:100%;height:auto}
+.lede{font-size:clamp(19px,1.7vw,23px);line-height:1.55;max-width:31em;color:#e6e0d5;margin:0 0 36px}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.stack{position:absolute;right:-5%;bottom:-12%;width:min(42vw,520px);z-index:1;opacity:.95}
+.stack .b1,.stack .b2{transform-box:fill-box}
+@media(prefers-reduced-motion:no-preference){
+ .stack .b1{animation:slotin 1.4s var(--ease) .2s both}
+ .stack .b2{animation:slotin 1.4s var(--ease) .55s both}
+}
+@keyframes slotin{from{transform:translate(0,-60px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:700px){.stack{display:none}}
+
+/* studio */
+.split{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,5vw,80px);align-items:start}
+.big{font:500 clamp(21px,2.1vw,28px)/1.42 var(--disp);font-variation-settings:"SOFT" 100,"opsz" 24;margin-bottom:.8em}
+.soft{color:var(--soft)}
+.p-ember .soft{color:#fff}
+.p-dark .soft{color:#cfc9bf;opacity:1}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:36px 0 0}
+.facts div{background:var(--stone);border-radius:24px 24px 24px 6px;padding:18px 20px}
+.p-ember .facts div{background:var(--stone);color:var(--ink)}
+.facts dt{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:6px}
+.facts dd{margin:0;font:600 22px/1.15 var(--disp);font-variation-settings:"SOFT" 100,"opsz" 30}
+.tiles{list-style:none;margin:clamp(40px,6vw,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tiles li{background:var(--stone);color:var(--ink);padding:30px 28px 32px;border-radius:30px 30px 30px 8px;transition:transform .45s var(--ease),border-radius .45s var(--ease)}
+.tiles li:nth-child(2n){border-radius:30px 30px 8px 30px}
+.tiles li:hover{transform:translateY(-4px) rotate(-.4deg)}
+.tiles .n{display:grid;place-items:center;width:44px;height:44px;margin-bottom:22px;border-radius:50% 50% 50% 8px;background:var(--char);color:var(--stone);font:600 15px/1 var(--body)}
+.tiles li:nth-child(2n) .n{background:var(--deep);color:#fff}
+.tiles h3{margin-bottom:.3em}
+.tiles p{margin:0;color:var(--soft)}
+.tiles.six{grid-template-columns:repeat(3,1fr)}
+.tiles.six li{padding-bottom:36px}
+
+/* contact */
+.mail{display:flex;flex-direction:column;gap:8px;max-width:640px;margin:34px 0 28px;padding:28px 30px;background:var(--char2);border-radius:28px 28px 28px 8px;text-decoration:none;transition:background .3s,transform .4s var(--ease)}
+.mail:hover{background:#262a2f;transform:translateY(-3px)}
+.mail .l{font-weight:600;color:#f0a07a;font-size:15px}
+.mail .e{font:600 clamp(15px,4vw,32px)/1.2 var(--disp);font-variation-settings:"SOFT" 100;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:rgba(236,231,222,.35);text-underline-offset:.2em}
+.mail .h{color:#cfc9bf;font-size:16px}
+.p-dark .big{max-width:34em;color:#e6e0d5}
+.demo{margin-top:8px}
+.demo>summary{list-style:none;cursor:pointer;display:inline-flex}
+.demo>summary::-webkit-details-marker{display:none}
+.demo[open]>summary{margin-bottom:20px}
+.demo-form{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 16px;padding:clamp(20px,3vw,32px);background:var(--char2);border-radius:28px 28px 28px 8px;max-width:820px}
+.demo-form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:#d8d2c7}
+.demo-form input,.demo-form select,.demo-form textarea{font:400 16px/1.4 var(--body);color:var(--ink);background:var(--stone);border:2px solid transparent;border-radius:14px;padding:12px 14px;min-height:48px}
+.demo-form input:focus,.demo-form select:focus,.demo-form textarea:focus{outline:3px solid var(--ember);outline-offset:1px}
+.demo-form .full{grid-column:1/-1}
+.demo-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form-note{margin:0;color:#cfc9bf;font-size:14px}
+.demo-thanks{display:none;margin-top:20px;padding:16px 20px;border:2px solid var(--ember);border-radius:18px;max-width:820px}
+.demo-thanks:target{display:block}
+.co{margin:36px 0 0;color:#cfc9bf;font-size:15px}
+
+.foot{margin:0 var(--gap) var(--gap);background:var(--char);color:#d8d2c7;border-radius:var(--cut) var(--cut) var(--cut) 10px;padding:28px var(--pad);display:flex;flex-wrap:wrap;gap:6px 32px;align-items:center;justify-content:space-between;font-size:15px}
+.foot ul{display:flex;flex-wrap:wrap;gap:0 8px;list-style:none;margin:0;padding:0}
+.foot ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;text-decoration:none;border-radius:12px}
+.foot ul a:hover{background:rgba(236,231,222,.12)}
+.foot .copy{margin:0;width:100%;color:#a9a39a;font-size:14px}
+.foot .brand{font-size:17px}
+
+@media(max-width:900px){.split{grid-template-columns:1fr}.tiles,.tiles.six{grid-template-columns:1fr}}
+@media(max-width:620px){.facts{grid-template-columns:1fr}.demo-form{grid-template-columns:1fr}.nav{justify-content:center}.actions .btn{flex:1 1 100%}.links a{padding:0 12px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" role="banner">
+  <a class="brand" href="#top"><span class="m"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="12,12 88,12 88,36 64,36 64,60 40,60 40,88 12,88" fill="#ece7de"/><polygon points="70,42 88,42 88,88 46,88 46,66 70,66" fill="#d9541e"/></svg></span><span>Stonepact Studios</span></a>
+  <nav aria-label="Main"><ul class="links"><li><a href="#studio">Studio</a></li><li><a href="#business">For business</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+</header>
+
+<main id="main">
+<section class="panel hero p-dark on-dark" id="top" aria-labelledby="hero-title">
+  <svg class="stack" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+    <g class="b1"><path d="M40 40H360V150H260V250H160V360H40Z" fill="#ece7de" stroke="#ece7de" stroke-width="34" stroke-linejoin="round"/></g>
+    <g class="b2"><path d="M290 190H360V360H190V270H290Z" fill="#d9541e" stroke="#d9541e" stroke-width="34" stroke-linejoin="round"/></g>
+  </svg>
+  <div class="in">
+    <p class="lab">Digital systems for local businesses · Maryland, USA</p>
+    <h1 id="hero-title"><span class="sr-only">Stonepact Studios</span><svg viewBox="0 0 545 120" class="lockup" aria-hidden="true" focusable="false"><g transform="translate(0,0) scale(1.2)"><polygon points="12,12 88,12 88,36 64,36 64,60 40,60 40,88 12,88" fill="#ece7de"/><polygon points="70,42 88,42 88,88 46,88 46,66 70,66" fill="#d9541e"/></g><g transform="translate(150.00,10.00) scale(0.6400)" fill="none" stroke="#ece7de" stroke-width="16" stroke-linejoin="miter" stroke-miterlimit="2" stroke-linecap="butt"><path transform="translate(0.00,0)" d="M56,8 L18,8 L8,18 L8,40 L18,50 L38,50 L48,60 L48,82 L38,92 L0,92"/><path transform="translate(70.00,0)" d="M0,8 L56,8 M28,8 L28,100"/><path transform="translate(140.00,0)" d="M18,8 L38,8 L48,18 L48,82 L38,92 L18,92 L8,82 L8,18 Z"/><path transform="translate(210.00,0)" d="M8,100 L8,0 M48,100 L48,0"/><polygon transform="translate(210.00,0)" points="0,0 16,0 56,100 40,100" fill="#ece7de" stroke="none"/><path transform="translate(280.00,0)" d="M56,8 L8,8 L8,92 L56,92 M8,50 L46,50"/><path transform="translate(350.00,0)" d="M8,100 L8,8 L38,8 L48,18 L48,40 L38,50 L8,50"/><path transform="translate(420.00,0)" d="M8,100 L8,18 L18,8 L38,8 L48,18 L48,100 M8,58 L48,58"/><path transform="translate(490.00,0)" d="M56,8 L18,8 L8,18 L8,82 L18,92 L56,92"/><path transform="translate(560.00,0)" d="M0,8 L56,8 M28,8 L28,100"/></g><rect x="150" y="79" width="394.2" height="2.5" fill="#d9541e"/><g transform="translate(150.00,88.00) scale(0.2304)" fill="none" stroke="#ece7de" stroke-width="13" stroke-linejoin="miter" stroke-miterlimit="2" stroke-linecap="butt"><path transform="translate(0.00,0)" d="M56,8 L18,8 L8,18 L8,40 L18,50 L38,50 L48,60 L48,82 L38,92 L0,92"/><path transform="translate(282.52,0)" d="M0,8 L56,8 M28,8 L28,100"/><path transform="translate(565.04,0)" d="M8,0 L8,82 L18,92 L38,92 L48,82 L48,0"/><path transform="translate(847.56,0)" d="M8,8 L36,8 L48,20 L48,80 L36,92 L8,92 Z"/><path transform="translate(1130.07,0)" d="M8,0 L8,100"/><path transform="translate(1372.59,0)" d="M18,8 L38,8 L48,18 L48,82 L38,92 L18,92 L8,82 L8,18 Z"/><path transform="translate(1655.11,0)" d="M56,8 L18,8 L8,18 L8,40 L18,50 L38,50 L48,60 L48,82 L38,92 L0,92"/></g></svg></h1>
+    <p class="lede">A local team building complete digital systems for restaurants, salons, shops and garages. Designed with care, installed in person, and supported long after launch.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#business">Systems for your business <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#contact">Contact us</a>
+    </div>
+  </div>
+</section>
+
+<section class="panel p-sand" id="studio" aria-labelledby="studio-title">
+  <div class="in">
+    <div class="split">
+      <div>
+        <p class="lab">01 · Studio</p>
+        <h2 id="studio-title">Two founders.<br>Built to hold.</h2>
+      </div>
+      <div>
+        <p class="big">Stonepact Studios LLC is an independent technology studio, founded in 2026 in Maryland, USA. We design, build and install complete digital systems for local businesses.</p>
+        <p class="soft">The name is the idea: a pact set in stone. We build carefully, ship what we promise, and stand behind our work after launch with updates, support and honest communication.</p>
+        <dl class="facts">
+          <div><dt>Founded</dt><dd>2026</dd></div>
+          <div><dt>Based in</dt><dd>Maryland, USA</dd></div>
+          <div><dt>Team</dt><dd>Two founders</dd></div>
+        </dl>
+      </div>
+    </div>
+    <ol class="tiles">
+      <li><span class="n" aria-hidden="true">01</span><h3>Built properly</h3><p>Real testing on real devices, steady performance, and polish before launch.</p></li>
+      <li><span class="n" aria-hidden="true">02</span><h3>Clear and honest</h3><p>Straightforward pricing, no hidden fees, and no surprises on your bill.</p></li>
+      <li><span class="n" aria-hidden="true">03</span><h3>Here after launch</h3><p>Regular updates, a real support inbox, and fixes when something breaks.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="panel p-ember" id="business" aria-labelledby="business-title">
+  <div class="in">
+    <div class="split">
+      <div>
+        <p class="lab">02 · For business</p>
+        <h2 id="business-title">Complete digital systems for local businesses.</h2>
+      </div>
+      <div>
+        <p class="big">Your business deserves technology that works together.</p>
+        <p class="soft">From the website your customers visit to the iPad at your counter, we design, build, and install it all, in person. Whether you run a restaurant, salon, shop, or garage, we handle the tech so you can focus on your business.</p>
+        <p class="soft">One local team. One point of contact. No juggling vendors. Your brand stays front and center: everything your customers see carries your name, not ours.</p>
+        <dl class="facts">
+          <div><dt>Step 1</dt><dd>Free, personalized demo</dd></div>
+          <div><dt>Step 2</dt><dd>Custom built &amp; installed in person</dd></div>
+          <div><dt>Step 3</dt><dd>Ongoing monthly support</dd></div>
+        </dl>
+      </div>
+    </div>
+    <ol class="tiles six">
+      <li><span class="n" aria-hidden="true">01</span><h3>Websites</h3><p>Fast, mobile-first sites with your menu or services, every location, hours, directions and photos.</p></li>
+      <li><span class="n" aria-hidden="true">02</span><h3>Online ordering</h3><p>Order ahead for pickup or curbside. Payments go straight to your account, with no per-order fees, and customers get a text when it is ready.</p></li>
+      <li><span class="n" aria-hidden="true">03</span><h3>Apps and rewards</h3><p>Your own app on your customers' home screens, with a digital punch card and alerts for specials.</p></li>
+      <li><span class="n" aria-hidden="true">04</span><h3>Admin dashboard</h3><p>Run every location from one login: orders, menu, prices, hours, refunds, staff logins, reports and supply reorders.</p></li>
+      <li><span class="n" aria-hidden="true">05</span><h3>Custom QR codes</h3><p>Branded codes for counter signs, cups and receipts that open ordering and rewards, with scans tracked by location.</p></li>
+      <li><span class="n" aria-hidden="true">06</span><h3>Delivery and in-store setup</h3><p>DoorDash and Uber Eats set up for every store, plus iPads, order printers and staff training installed in person.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="panel p-dark on-dark" id="contact" aria-labelledby="contact-title">
+  <div class="in">
+    <p class="lab">03 · Contact</p>
+    <h2 id="contact-title">Get in touch</h2>
+    <p class="big">Interested in a free demo for your business, or have a question? Our team will respond within one business day.</p>
+    <a class="mail" href="mailto:support@stonepactstudios.com">
+      <span class="l">Business inquiries</span>
+      <span class="e">support@stonepactstudios.com</span>
+      <span class="h">Demos, websites, ordering systems, support for current clients, partnerships and press.</span>
+    </a>
+    <details class="demo" id="demo">
+      <summary class="btn btn-primary">Book your free demo <span class="arrow" aria-hidden="true">&rarr;</span></summary>
+      <form class="demo-form" action="https://formsubmit.co/support@stonepactstudios.com" method="POST">
+        <input type="hidden" name="_subject" value="New free demo request - stonepactstudios.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://stonepactstudios.com/#demo-thanks">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Your name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Business name<input type="text" name="business" autocomplete="organization" required></label>
+        <label>Type of business<select name="business_type"><option>Restaurant</option><option>Salon or barber</option><option>Retail shop</option><option>Auto or tire shop</option><option>Other</option></select></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Best time to reach you<input type="text" name="best_time" placeholder="e.g. weekday mornings"></label>
+        <label class="full">Anything we should know? (optional)<textarea name="message" rows="3"></textarea></label>
+        <button class="btn btn-primary full" type="submit">Send demo request <span class="arrow" aria-hidden="true">&rarr;</span></button>
+        <p class="form-note full">Goes straight to support@stonepactstudios.com. Our team will get back to you within one business day.</p>
+      </form>
+    </details>
+    <p class="demo-thanks" id="demo-thanks">Thanks! Your demo request was sent. Our team will get back to you within one business day.</p>
+    <p class="co">Stonepact Studios LLC · Maryland, USA</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="#top"><span class="m"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="12,12 88,12 88,36 64,36 64,60 40,60 40,88 12,88" fill="#ece7de"/><polygon points="70,42 88,42 88,88 46,88 46,66 70,66" fill="#d9541e"/></svg></span><span>Stonepact Studios</span></a>
+  <nav aria-label="Legal and support"><ul>
+    <li><a href="../../privacy.html">Privacy Policy</a></li>
+    <li><a href="../../terms.html">Terms of Use</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="../../gunhold.html">Our games</a></li>
+  </ul></nav>
+  <p class="copy">© 2026 Stonepact Studios LLC. All rights reserved.</p>
+</footer>
+</body>
+</html>
