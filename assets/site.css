@@ -128,6 +128,7 @@ h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.025em}
 .contact-card .hint{color:var(--mu);font-size:16px}
 .demo-thanks{display:none;margin-top:24px;padding:18px 24px;border:2px solid currentColor;border-radius:24px;max-width:860px}
 .demo-thanks:target{display:block}
+.demo-thanks:focus{outline:3px solid currentColor;outline-offset:3px}
 .small-links{list-style:none;padding:0;margin:44px 0 0;color:var(--mu);font-size:15px}
 
 /* footer */
@@ -172,7 +173,7 @@ h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.025em}
 .pick span{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 20px;border:2px solid #8a8f96;border-radius:999px;font:500 16px/1.2 var(--body);color:var(--cream);background:transparent;transition:background .15s,border-color .15s,color .15s}
 .pick:hover span{border-color:var(--cream)}
 .pick input:checked+span{background:var(--ember);border-color:var(--ember);color:var(--char);font-weight:700}
-.pick input:checked+span::before{content:"\2713";font-weight:800}
+.pick input:checked+span::before{content:"\2713";content:"\2713" / "";font-weight:800}
 .pick input:focus-visible+span{outline:3px solid var(--cream);outline-offset:3px}
 .fields{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .fields label{display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:15px}
@@ -183,14 +184,14 @@ h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.025em}
 .demo-card .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .dc-submit{margin-top:28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .demo-card .btn-primary{background:var(--ember);color:var(--char);box-shadow:0 5px 0 var(--edge)}
-.form-note{margin:0;color:var(--mist);font-size:15px}
+.form-note{overflow-wrap:anywhere;margin:0;color:var(--mist);font-size:15px}
 @supports selector(:has(*)){
- .demo-card:not(:has(.q1 input:checked)) .q2,
- .demo-card:not(:has(.q1 input:checked):has(.q2 input:checked)) .q3,
- .demo-card:not(:has(.q1 input:checked):has(.q2 input:checked):has(.q3 input:checked)) :is(.q4,.dc-submit){display:none}
+ .js .demo-card:not(:has(.q1 input:checked)) .q2,
+ .js .demo-card:not(:has(.q1 input:checked):has(.q2 input:checked)) .q3,
+ .js .demo-card:not(:has(.q1 input:checked):has(.q2 input:checked):has(.q3 input:checked)) :is(.q4,.dc-submit){display:none}
 }
 @media(prefers-reduced-motion:no-preference){
- @supports selector(:has(*)){.demo-card .q{animation:qin .35s var(--ease)}}
+ @supports selector(:has(*)){.js .demo-card .q{animation:qin .35s var(--ease)}}
  @keyframes qin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
 @media(max-width:600px){.fields{grid-template-columns:1fr}.demo-card{border-radius:28px}.dc-submit .btn{width:100%}}
