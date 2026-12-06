@@ -126,19 +126,6 @@ h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.025em}
 .contact-card .label{font:600 14px/1.3 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ac)}
 .contact-card .email{font:700 clamp(22px,3.2vw,40px)/1.1 var(--disp);letter-spacing:-.03em;overflow-wrap:anywhere}
 .contact-card .hint{color:var(--mu);font-size:16px}
-.demo{margin-top:8px}
-.demo>summary{list-style:none;cursor:pointer;display:inline-flex;margin-bottom:6px}
-.demo>summary::-webkit-details-marker{display:none}
-.demo[open]>summary{margin-bottom:26px}
-.demo-form{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:clamp(22px,3.4vw,40px);background:var(--cream);color:var(--char);border-radius:36px;max-width:860px}
-.demo-form label{display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:15px}
-.demo-form input,.demo-form select,.demo-form textarea{font:400 17px/1.4 var(--body);color:var(--char);background:#fff;border:2px solid rgba(18,20,22,.35);border-radius:16px;padding:12px 16px;min-height:52px}
-.demo-form input::placeholder{color:#5c564d;opacity:1}
-.demo-form input:focus,.demo-form select:focus,.demo-form textarea:focus{outline:3px solid var(--char);outline-offset:1px;border-color:var(--char)}
-.demo-form .full{grid-column:1/-1}
-.demo-form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.demo-form .btn-primary{background:var(--deep);color:#fff;box-shadow:0 5px 0 var(--edge)}
-.form-note{margin:0;color:var(--soft);font-size:15px}
 .demo-thanks{display:none;margin-top:24px;padding:18px 24px;border:2px solid currentColor;border-radius:24px;max-width:860px}
 .demo-thanks:target{display:block}
 .small-links{list-style:none;padding:0;margin:44px 0 0;color:var(--mu);font-size:15px}
@@ -166,15 +153,47 @@ h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1;letter-spacing:-.025em}
  .nav-links li:not(:last-child){display:none}
  .nav-links .pill{margin-left:0}
  .facts{grid-template-columns:1fr;gap:26px}
- .demo-form{grid-template-columns:1fr}
  .actions .btn{flex:1 1 100%}
 }
 
-/* required cue (CSS only: the form markup is untouched) */
-.demo-form label{position:relative}
-.demo-form label:has(:required)::after{content:"required";position:absolute;right:4px;top:2px;font:600 12px/1 var(--body);letter-spacing:.04em;color:#5c564d}
-.demo-form :focus-visible{outline-color:var(--char)}
-.demo-form select{appearance:auto}
+
+/* demo card (charcoal, tap-to-answer chips). No JS / no :has(): every question stays visible. */
+.demo-card{margin-top:8px;max-width:860px;padding:clamp(22px,4vw,44px);background:var(--char);color:var(--cream);border-radius:36px;box-shadow:0 8px 0 var(--edge)}
+.dc-title{font:700 clamp(24px,3.4vw,36px)/1.1 var(--disp);letter-spacing:-.03em;margin:0 0 6px}
+.dc-sub{margin:0 0 8px;color:var(--mist);font-size:16px}
+.demo-card .q{border:0;margin:0;padding:22px 0 0;min-width:0}
+.demo-card legend{padding:0;margin:0 0 14px;font:600 clamp(19px,2.4vw,24px)/1.25 var(--disp);letter-spacing:-.02em;float:left;width:100%}
+.demo-card legend+*{clear:both}
+.qn{display:block;font:600 13px/1.3 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#e8743f;margin-bottom:4px}
+.opt{font:400 15px/1.3 var(--body);color:var(--mist);letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 20px;border:2px solid #8a8f96;border-radius:999px;font:500 16px/1.2 var(--body);color:var(--cream);background:transparent;transition:background .15s,border-color .15s,color .15s}
+.chip:hover span{border-color:var(--cream)}
+.chip input:checked+span{background:var(--ember);border-color:var(--ember);color:var(--char);font-weight:700}
+.chip input:checked+span::before{content:"\2713";font-weight:800}
+.chip input:focus-visible+span{outline:3px solid var(--cream);outline-offset:3px}
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fields label{display:flex;flex-direction:column;gap:7px;font-weight:600;font-size:15px}
+.fields .full{grid-column:1/-1}
+.demo-card .fields input,.demo-card .fields textarea{font:400 17px/1.4 var(--body);color:var(--cream);background:var(--char2);border:2px solid #8a8f96;border-radius:16px;padding:12px 16px;min-height:52px}
+.demo-card .fields input::placeholder{color:#a8a39a;opacity:1}
+.demo-card .fields input:focus,.demo-card .fields textarea:focus{outline:3px solid var(--cream);outline-offset:1px;border-color:var(--cream)}
+.demo-card .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.dc-submit{margin-top:28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.demo-card .btn-primary{background:var(--ember);color:var(--char);box-shadow:0 5px 0 var(--edge)}
+.form-note{margin:0;color:var(--mist);font-size:15px}
+@supports selector(:has(*)){
+ .demo-card:not(:has(.q1 input:checked)) .q2,
+ .demo-card:not(:has(.q1 input:checked):has(.q2 input:checked)) .q3,
+ .demo-card:not(:has(.q1 input:checked):has(.q2 input:checked):has(.q3 input:checked)) :is(.q4,.dc-submit){display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports selector(:has(*)){.demo-card .q{animation:qin .35s var(--ease)}}
+ @keyframes qin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+@media(max-width:600px){.fields{grid-template-columns:1fr}.demo-card{border-radius:28px}.dc-submit .btn{width:100%}}
 .demo-thanks{font-weight:600}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
 
